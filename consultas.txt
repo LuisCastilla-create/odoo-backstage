@@ -1,0 +1,33 @@
+# Consultas de ejemplo (CLase 4)
+
+# Salir: exit() (el shell no guarda  cambios salvo env.cr.commit())
+# env da acceso a los modelos cada vez que vaya a hacer consultas en un modelo debo guardarlo en alguna variable.
+# guardo el de equipos en una variable (no muestra nada)
+
+equipos = env['backstage.equipo']
+
+# search: sirve para consultar los registros que cumple el dominio; mapped: la lista mostrada por un campo concreto.
+
+equipos.search([('estado', '=', 'disponible')]).mapped('name')
+
+#search_count:cuantos cumplen el dominio.
+equipos.search_count([('categoria', '=', 'camara')])
+
+#browse: el registro con ese id (el id es el de la base de datos, no el de Odoo). Si no existe devuelve un registro vacio.
+equipos.browse(1).name
+
+# guardo el modelo de alquileres en otra variable (no muestra nada)
+alquileres = env['backstage.alquiler']
+
+# mapped(`total') hace la lista  de sus totales y sum() los suma: lo facturado.
+sum(alquileres.search([('estado', '!=', 'presupuesto')]).mapped('total'))
+
+# cliente_id.name entra en el cliente del alquiler y mira su nombre (navegar por el ManyZone).
+
+alquileres.search([('cliente_id.name', 'ilike', 'bodas')]).mapped('total')
+
+equipos.search([('precio_dia', '>', 30)]).mapped('name')
+
+alquileres.search_count([('dias', '>', 3)])
+
+sum(alquileres.search([('estado', '=', 'en_curso')]).mapped('total'))
